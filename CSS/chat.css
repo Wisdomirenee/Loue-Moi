@@ -1,0 +1,54 @@
+/* Styles dédiés à la messagerie LOUE-MOI */
+
+.chat-input {
+    background-color: #020617;
+    border: 1px solid #334155;
+    padding: 0.7rem 1rem;
+    border-radius: 0.85rem;
+    font-size: 0.875rem;
+    color: #f8fafc;
+    transition: border-color 0.2s ease;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #fbbf24;
+}
+
+.conversation-item {
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.25rem;
+    transition: background-color 0.2s ease;
+    display: block;
+}
+
+.conversation-item:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+.conversation-item.active {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-left: 3px solid #fbbf24;
+}
+
+.msg-bubble-mine {
+    background-color: #f59e0b;
+    color: #020617;
+    border-radius: 1.1rem 1.1rem 0.25rem 1.1rem;
+    padding: 0.7rem 1rem;
+    max-width: 78%;
+    margin-left: auto;
+    font-size: 0.825rem;
+}
+
+.msg-bubble-other {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+    padding: 0.7rem 1rem;
+    max-width: 78%;
+    margin-right: auto;
+    font-size: 0.825rem;
+}

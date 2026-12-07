@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Description du lieu | LOUE-MOI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="venue.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="text-2xl font-black text-white tracking-wider hover:text-amber-400 transition">LOUE-MOI</a>
+                <span class="text-xs bg-slate-800 text-amber-400 px-2.5 py-1 rounded-full font-semibold border border-slate-700">Fiche Lieu</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="index.html#catalogue" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-full border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass text-amber-400"></i>
+                    <span>Rechercher une salle</span>
+                </a>
+                <button onclick="switchDashboardMode('owner')" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/40 px-4 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Mettre une salle en location</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 flex-grow w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <div class="lg:col-span-2 space-y-8">
+                <div class="space-y-3">
+                    <div class="rounded-3xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl">
+                        <img id="venue-image" src="" alt="Aperçu du lieu" class="w-full h-72 md:h-96 object-cover">
+                    </div>
+                    <div id="venue-gallery" class="flex flex-wrap gap-3"></div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <span id="venue-type" class="text-xs bg-amber-500/10 text-amber-400 px-3.5 py-1 rounded-full font-bold border border-amber-500/30 uppercase">Catégorie</span>
+                        <div class="flex items-center gap-3">
+                            <span id="venue-price" class="text-xl font-extrabold text-amber-400">0$ / jour</span>
+                            <button onclick="toggleFavoriteVenue()" id="favorite-btn" class="favorite-btn">
+                                <i id="favorite-icon" class="fa-regular fa-heart"></i>
+                                <span id="favorite-label">Ajouter aux favoris</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h1 id="venue-title" class="text-3xl font-extrabold text-white mb-2">Chargement...</h1>
+                        <p id="venue-meta" class="text-xs text-slate-400 flex flex-wrap items-center gap-3"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800 text-xs">
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+                            <span class="text-slate-400 block mb-1">Localisation</span>
+                            <strong id="venue-location" class="text-white text-sm">-</strong>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+                            <span class="text-slate-400 block mb-1">Capacité maximale</span>
+                            <strong id="venue-capacity" class="text-white text-sm">-</strong>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 col-span-2 sm:col-span-1">
+                            <span class="text-slate-400 block mb-1">Statut</span>
+                            <strong class="text-emerald-400 text-sm">Disponible</strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-white mb-2">À propos de ce lieu</h2>
+                        <p id="venue-description" class="text-sm text-slate-300 leading-relaxed"></p>
+                        <div id="venue-external-wrap" class="hidden pt-3">
+                            <a id="venue-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:underline">
+                                <i class="fa-solid fa-link"></i>
+                                <span>Visiter le lien officiel du lieu</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-white mb-3">Équipements disponibles</h2>
+                        <div id="venue-amenities" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-white mb-3">Localisation sur la carte</h2>
+                        <div id="venue-map" class="w-full h-64 rounded-2xl border border-slate-800"></div>
+                    </div>
+                </div>
+
+                <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-white">Commentaires et avis</h2>
+                        <span id="reviews-count" class="text-xs text-slate-400">0 avis</span>
+                    </div>
+
+                    <form id="review-form" onsubmit="submitReview(event)" class="space-y-4 bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">Votre nom</label>
+                                <input type="text" id="review-author" required placeholder="Votre nom complet" class="venue-input">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">Note (sur 5)</label>
+                                <select id="review-rating" class="venue-input">
+                                    <option value="5">5 / 5 — Excellent</option>
+                                    <option value="4">4 / 5 — Très bien</option>
+                                    <option value="3">3 / 5 — Correct</option>
+                                    <option value="2">2 / 5 — Moyen</option>
+                                    <option value="1">1 / 5 — Décevant</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Votre commentaire</label>
+                            <textarea id="review-comment" rows="3" required placeholder="Partagez votre expérience sur ce lieu..." class="venue-input"></textarea>
+                        </div>
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            Publier le commentaire
+                        </button>
+                    </form>
+
+                    <div id="reviews-list" class="space-y-4">
+                        <p class="text-xs text-slate-500">Chargement des commentaires...</p>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="lg:col-span-1">
+                  
+<div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+    <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center">
+            <i class="fa-brands fa-facebook-messenger text-lg"></i>
+        </span>
+        <div>
+            <h2 class="text-base font-bold text-white">Contacter le propriétaire</h2>
+            <p id="chat-owner-subtitle" class="text-xs text-slate-400">Posez une question sur la disponibilité</p>
+        </div>
+    </div>
+
+    <form onsubmit="startMarketplaceChat(event)" class="space-y-3">
+        <input type="text" id="quick-chat-input" value="Bonjour, cette salle est-elle toujours disponible ?" required class="venue-input text-xs">
+        <button type="submit" class="w-full bg-slate-800 hover:bg-amber-500 text-white hover:text-slate-950 font-bold py-2.5 rounded-xl text-xs transition border border-slate-700 hover:border-amber-500 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Envoyer un message</span>
+        </button>
+    </form>
+</div>
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl sticky top-24 space-y-5">
+                    <h2 class="text-lg font-bold text-white">Demander une réservation</h2>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Vos coordonnées de la fiche de renseignement seront utilisées pour transmettre votre demande au propriétaire.
+                    </p>
+
+                    <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Date souhaitée</label>
+                            <input type="date" id="booking-date" required class="venue-input">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Nombre d'invités estimé</label>
+                            <input type="number" id="booking-guests" min="1" required placeholder="Ex: 120" class="venue-input">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Message au propriétaire</label>
+                            <textarea id="booking-message" rows="3" placeholder="Précisez vos besoins (horaires, installation, traiteur...)" class="venue-input"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl text-xs transition shadow-lg">
+                            Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+        <p>&copy; 2026 LOUE-MOI — Équipe : Traoré Kadiatou, Allebi Anne-Samuelle, Niamba Niamba Irénée Cyrusse.</p>
+    </footer>
+
+    <script type="module" src="venue.js"></script>
+</body>
+</html>

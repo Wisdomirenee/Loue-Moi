@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Propriétaire | LOUE-MOI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="proprietaire.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+            <a href="index.html" class="text-2xl font-black text-white tracking-wider">LOUE-MOI</a>
+            <div class="flex items-center space-x-3">
+                <button onclick="switchDashboardMode('client')" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 px-4 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Rechercher une salle</span>
+                </button>
+                <a href="index.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-full border border-slate-700 transition">
+                    Accueil
+                </a>
+
+                <a href="chat.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-full border border-slate-700 transition flex items-center gap-1.5">
+    <i class="fa-solid fa-comments text-amber-400"></i>
+    <span>Messages</span>
+</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 flex-grow w-full grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+        <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl">
+            <h1 class="text-2xl font-extrabold text-white mb-2">Publier un nouveau lieu</h1>
+            <p class="text-xs text-slate-400 mb-6">Le lieu sera enregistré automatiquement dans la base de données et géolocalisé sur la carte mondiale.</p>
+
+
+
+               <div id="publisher-identity-banner" class="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 mb-5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-user-check"></i>
+        </span>
+        <div>
+            <span class="block text-[11px] text-slate-400">Annonce publiée sous le nom de :</span>
+            <strong id="publisher-name-display" class="text-sm text-white">Non renseigné</strong>
+        </div>
+    </div>
+    <button type="button" onclick="openQuickProfilePrompt()" class="text-xs text-amber-400 hover:underline font-semibold">
+        Changer de nom
+    </button>
+</div>
+            <form id="create-venue-form" onsubmit="handleCreateVenue(event)" class="space-y-4">
+
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Votre nom (Publieur / Propriétaire)</label>
+                  <input type="text" id="venue-owner-name" required placeholder="Ex: Cyrus" class="owner-input">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Nom du lieu</label>
+                    <input type="text" id="venue-title" required placeholder="Ex: Romano Lodge Abidjan" class="owner-input">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Ville et Pays</label>
+                    <input type="text" id="venue-location" required placeholder="Ex: Abidjan, Côte d'Ivoire" class="owner-input">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Type d'événement</label>
+                        <select id="venue-type" class="owner-input">
+                              <option value="After-work">Tous les Événements</option>
+                            <option value="Mariage">Mariage</option>
+                            <option value="Séminaire">Séminaire</option>
+                            <option value="Anniversaire">Anniversaire</option>
+                            <option value="After-work">After-work</option>
+
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Capacité max.</label>
+                        <input type="number" id="venue-capacity" min="1" required placeholder="120" class="owner-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Prix / jour ($)</label>
+                        <input type="number" id="venue-price" min="1" required placeholder="950" class="owner-input">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Photos depuis votre galerie</label>
+                    <label for="venue-gallery-files" class="gallery-picker-box">
+                        <i class="fa-solid fa-images text-amber-400 text-lg"></i>
+                        <span class="text-xs font-semibold text-white">Choisir une ou plusieurs photos dans ma galerie</span>
+                        <span class="text-[11px] text-slate-400">JPG, PNG, WEBP — Sélection multiple autorisée</span>
+                    </label>
+                    <input type="file" id="venue-gallery-files" accept="image/*" multiple onchange="handleGalleryFilesChange(event)" class="hidden">
+                    <div id="gallery-preview-list" class="flex flex-wrap gap-2.5 mt-3"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Ou ajouter une URL d'image / lien externe (optionnel)</label>
+                    <input type="url" id="venue-image" placeholder="https://..." class="owner-input mb-2">
+                    <input type="url" id="venue-external-url" placeholder="https://lien-du-lieu.com" class="owner-input">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Description</label>
+                    <textarea id="venue-description" rows="3" required placeholder="Décrivez l'espace, l'ambiance et les atouts du lieu..." class="owner-input"></textarea>
+                </div>
+
+                <div>
+                    <span class="block text-xs font-bold text-slate-300 mb-2">Équipements</span>
+                    <div class="flex flex-wrap gap-3 text-xs text-slate-300">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" value="wifi" class="amenity-checkbox rounded"> Wi-Fi
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" value="projecteur" class="amenity-checkbox rounded"> Vidéoprojecteur
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" value="terrasse" class="amenity-checkbox rounded"> Terrasse
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" value="pmr" class="amenity-checkbox rounded"> Accès PMR
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" value="son" class="amenity-checkbox rounded"> Système Son
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="publish-venue-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl text-xs transition shadow-lg">
+                    Publier le lieu dans la base
+                </button>
+            </form>
+        </section>
+
+        <section class="space-y-8">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl">
+                <h2 class="text-lg font-bold text-white mb-4">Lieux publiés</h2>
+                <div id="owner-venues-list" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl">
+                <h2 class="text-lg font-bold text-white mb-4">Demandes de réservation reçues</h2>
+                <div id="owner-bookings-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+        <p>&copy; 2026 LOUE-MOI — Équipe : Traoré Kadiatou, Allebi Anne-Samuelle, Niamba Niamba Irénée Cyrusse.</p>
+    </footer>
+
+    <script type="module" src="proprietaire.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Styles dédiés à la page de description d'un lieu */
+
+.venue-input {
+    width: 100%;
+    background-color: #020617;
+    border: 1px solid #334155;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: #f8fafc;
+    transition: border-color 0.2s ease;
+}
+
+.venue-input:focus {
+    outline: none;
+    border-color: #fbbf24;
+}
+
+.venue-amenity-badge {
+    background-color: #020617;
+    color: #e2e8f0;
+    border: 1px solid #1e293b;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: #020617;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+}
+
+.favorite-btn:hover {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.favorite-btn.is-favorite {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.review-card {
+    background-color: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    padding: 1rem;
+}
