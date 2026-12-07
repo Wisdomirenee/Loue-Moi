@@ -25,7 +25,6 @@ Elle propose également un espace utilisateur pour gérer les réservations, les
 ## Technologies utilisées
 
 * **Front-end** : HTML5, CSS3, JavaScript (Vanilla JS)
-* **PWA (Progressive Web App)** : Web App Manifest (`manifest.json`) et Service Worker (`sw.js`)
 * **Backend & Base de données** : Supabase (`js/supabase.js`)
 
 ---
