@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="venue.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/venue.css">
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
 
@@ -136,27 +136,27 @@
                 </section>
             </div>
 
-            <aside class="lg:col-span-1">
-                  
-<div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
-    <div class="flex items-center gap-3">
-        <span class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center">
-            <i class="fa-brands fa-facebook-messenger text-lg"></i>
-        </span>
-        <div>
-            <h2 class="text-base font-bold text-white">Contacter le propriétaire</h2>
-            <p id="chat-owner-subtitle" class="text-xs text-slate-400">Posez une question sur la disponibilité</p>
-        </div>
-    </div>
+            <aside class="lg:col-span-1 space-y-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <i class="fa-brands fa-facebook-messenger text-lg"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-bold text-white">Contacter le propriétaire</h2>
+                            <p id="chat-owner-subtitle" class="text-xs text-slate-400">Posez une question sur la disponibilité</p>
+                        </div>
+                    </div>
 
-    <form onsubmit="startMarketplaceChat(event)" class="space-y-3">
-        <input type="text" id="quick-chat-input" value="Bonjour, cette salle est-elle toujours disponible ?" required class="venue-input text-xs">
-        <button type="submit" class="w-full bg-slate-800 hover:bg-amber-500 text-white hover:text-slate-950 font-bold py-2.5 rounded-xl text-xs transition border border-slate-700 hover:border-amber-500 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Envoyer un message</span>
-        </button>
-    </form>
-</div>
+                    <form onsubmit="startMarketplaceChat(event)" class="space-y-3">
+                        <input type="text" id="quick-chat-input" value="Bonjour, cette salle est-elle toujours disponible ?" required class="venue-input text-xs">
+                        <button type="submit" class="w-full bg-slate-800 hover:bg-amber-500 text-white hover:text-slate-950 font-bold py-2.5 rounded-xl text-xs transition border border-slate-700 hover:border-amber-500 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Envoyer un message</span>
+                        </button>
+                    </form>
+                </div>
+
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl sticky top-24 space-y-5">
                     <h2 class="text-lg font-bold text-white">Demander une réservation</h2>
                     <p class="text-xs text-slate-400 leading-relaxed">
@@ -190,6 +190,6 @@
         <p>&copy; 2026 LOUE-MOI — Équipe : Traoré Kadiatou, Allebi Anne-Samuelle, Niamba Niamba Irénée Cyrusse.</p>
     </footer>
 
-    <script type="module" src="venue.js"></script>
+    <script type="module" src="../JS/venue.js"></script>
 </body>
 </html>

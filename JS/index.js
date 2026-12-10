@@ -49,7 +49,7 @@ function initWorldMap() {
     });
 
     tileLayer.on('tileerror', () => {
-        mapEl.style.backgroundImage = "radial-gradient(circle at 30% 40%, rgba(245, 158, 11, 0.14), transparent 45%), radial-gradient(circle at 70% 50%, rgba(56, 189, 248, 0.12), transparent 50%)";
+        mapEl.style.backgroundImage = "radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.14), transparent 45%), radial-gradient(circle at 70% 50%, rgba(56, 189, 248, 0.12), transparent 50%)";
     });
 
     tileLayer.addTo(worldMap);
@@ -73,10 +73,10 @@ function updateMapMarkers(venuesList) {
         const marker = L.marker([lat, lng]).addTo(markersLayer);
         marker.bindPopup(`
             <div class="p-1 min-w-[180px]">
-                <span class="text-[10px] uppercase font-bold text-amber-400">${venue.event_type || 'Lieu'}</span>
+                <span class="text-[10px] uppercase font-bold text-emerald-400">${venue.event_type || 'Lieu'}</span>
                 <h4 class="font-bold text-sm text-white mt-0.5">${venue.title}</h4>
                 <p class="text-xs text-slate-300 mb-2">${venue.location} • <strong>${venue.price_per_day}$/j</strong></p>
-                <a href="venue.html?id=${venue.id}" class="block text-center bg-amber-500 text-slate-950 font-bold py-1.5 px-3 rounded-lg text-xs">
+                <a href="venue.html?id=${venue.id}" class="block text-center bg-emerald-500 text-slate-950 font-bold py-1.5 px-3 rounded-lg text-xs">
                     Lire la description
                 </a>
             </div>
@@ -162,25 +162,25 @@ window.renderVenues = function(data) {
             <div>
                 <a href="venue.html?id=${venue.id}" class="relative h-52 block overflow-hidden group cursor-pointer">
                     <img src="${venue.image_url}" alt="${venue.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <span class="absolute top-4 right-4 bg-slate-950/80 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-400 border border-slate-700 shadow">${venue.price_per_day}$ / jour</span>
+                    <span class="absolute top-4 right-4 bg-slate-950/80 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-400 border border-slate-700 shadow">${venue.price_per_day}$ / jour</span>
                     <span class="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur px-3 py-1 rounded-full text-[11px] font-semibold text-white border border-slate-700 opacity-90 group-hover:opacity-100 transition">
-                        <i class="fa-solid fa-up-right-from-square mr-1 text-amber-400"></i>Voir la fiche
+                        <i class="fa-solid fa-up-right-from-square mr-1 text-emerald-400"></i>Voir la fiche
                     </span>
                 </a>
                 <div class="p-6">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md font-semibold border border-slate-700">${venue.event_type}</span>
-                        <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-amber-400"></i>${venue.location}</span>
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-emerald-400"></i>${venue.location}</span>
                     </div>
                     <h3 class="font-bold text-lg text-white mb-2">
-                        <a href="venue.html?id=${venue.id}" class="hover:text-amber-400 transition">${venue.title}</a>
+                        <a href="venue.html?id=${venue.id}" class="hover:text-emerald-400 transition">${venue.title}</a>
                     </h3>
                     <p class="text-slate-400 text-xs line-clamp-2 mb-4 leading-relaxed">${venue.description}</p>
                     <div class="flex items-center space-x-2 text-xs text-slate-400 mb-3">
                         <span><i class="fa-solid fa-users mr-1 text-slate-500"></i> Max ${venue.capacity} pers.</span>
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800 pt-3 mb-3">
-                        <span><i class="fa-solid fa-user-tie text-amber-400 mr-1"></i>Par <strong>${venue.owner_name || 'Partenaire LOUE-MOI'}</strong></span>
+                        <span><i class="fa-solid fa-user-tie text-emerald-400 mr-1"></i>Par <strong>${venue.owner_name || 'Partenaire LOUE-MOI'}</strong></span>
                         <span><i class="fa-regular fa-calendar mr-1"></i>${formatPublicationDate(venue.created_at)}</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 mb-2">
@@ -189,7 +189,7 @@ window.renderVenues = function(data) {
                 </div>
             </div>
             <div class="p-6 pt-0">
-                <a href="venue.html?id=${venue.id}" class="block text-center w-full bg-slate-800 hover:bg-amber-500 text-slate-200 hover:text-slate-950 font-semibold py-3 rounded-2xl text-xs transition border border-slate-700 hover:border-amber-500">
+                <a href="venue.html?id=${venue.id}" class="block text-center w-full bg-slate-800 hover:bg-emerald-500 text-slate-200 hover:text-slate-950 font-semibold py-3 rounded-2xl text-xs transition border border-slate-700 hover:border-emerald-500">
                     Lire la description & Réserver
                 </a>
             </div>
@@ -226,18 +226,18 @@ window.toggleAmenityFilter = function(amenity, ev) {
     if (activeAmenityFilter === amenity) {
         activeAmenityFilter = null;
         if (target) {
-            target.classList.remove('bg-amber-500', 'text-slate-950', 'border-amber-500');
+            target.classList.remove('bg-emerald-500', 'text-slate-950', 'border-emerald-500');
             target.classList.add('bg-slate-900', 'text-slate-300');
         }
     } else {
         activeAmenityFilter = amenity;
         chips.forEach(c => {
-            c.classList.remove('bg-amber-500', 'text-slate-950', 'border-amber-500');
+            c.classList.remove('bg-emerald-500', 'text-slate-950', 'border-emerald-500');
             c.classList.add('bg-slate-900', 'text-slate-300');
         });
         if (target) {
             target.classList.remove('bg-slate-900', 'text-slate-300');
-            target.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-500');
+            target.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-500');
         }
     }
     filterVenues();
@@ -278,43 +278,5 @@ window.checkUserSession = function() {
     if (saved && saved.name && displayEl) {
         const modeLabel = saved.role === 'owner' ? 'Location / Proprio' : 'Recherche / Client';
         displayEl.innerText = `${saved.name.split(' ')[0]} (${modeLabel})`;
-    }
-};
-
-
-// ==========================================
-// INSTALLATION RACCOURCI ÉCRAN D'ACCUEIL (PWA)
-// ==========================================
-let deferredInstallPrompt = null;
-
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-            console.warn('Service Worker non enregistré :', err);
-        });
-    });
-}
-
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-});
-
-window.installLoueMoiApp = async function() {
-    if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === 'accepted') {
-            deferredInstallPrompt = null;
-        }
-        return;
-    }
-
-    // Guide rapide pour Safari (iPhone/iPad) ou navigateurs sans invite automatique
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    if (isIOS) {
-        alert("Sur iPhone / iPad (Safari) :\n1. Appuyez sur l'icône Partager (carré avec flèche vers le haut) en bas de l'écran.\n2. Sélectionnez « Sur l'écran d'accueil ».\n3. Appuyez sur « Ajouter ».");
-    } else {
-        alert("Pour ajouter LOUE-MOI à votre écran d'accueil :\nOuvrez le menu de votre navigateur (⋮) et sélectionnez « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
     }
 };

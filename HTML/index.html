@@ -8,56 +8,40 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
-     <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LOUE-MOI">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%230f172a'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='280'>🏛️</text></svg>">
-
-
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
 
-    <!-- HEADER / NAVIGATION -->
     <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
             <div class="flex items-center space-x-3">
                 <a href="index.html" class="text-2xl font-black text-white tracking-wider">LOUE-MOI</a>
-                <span class="text-xs bg-slate-800 text-amber-400 px-2.5 py-1 rounded-full font-semibold border border-slate-700">Prestige</span>
-            
-                 <a href="chat.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-full border border-slate-700 transition flex items-center gap-1.5">
-    <i class="fa-solid fa-comments text-amber-400"></i>
-    <span>Messages</span>
-</a>
-             <!-- bouton discret qui active automatiquement (raccoucir) -->
-         <button onclick="installLoueMoiApp()" id="install-app-btn" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/40 px-3.5 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
-    <i class="fa-solid fa-mobile-screen-button"></i>
-    <span>Ajouter à l'écran</span>
-</button>
+
+                <a href="chat.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-full border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-comments text-emerald-400"></i>
+                    <span>Messages</span>
+                </a>
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <nav class="hidden md:flex space-x-6 text-sm text-slate-300 font-medium">
-                    <a href="#" class="hover:text-white transition">Accueil</a>
-                    <a href="#catalogue" class="hover:text-white transition">Nos Lieux</a>
+                    <a href="index.html" class="hover:text-white transition">Accueil</a>
+                    <a href="catalogue.html" class="hover:text-white transition">Nos Lieux</a>
                     <a href="proprietaire.html" class="hover:text-emerald-400 transition">Espace Propriétaire</a>
-                    <a href="loue_moi_fiche_projet-v2.pdf" target="_blank" class="hover:text-amber-400 transition">Charte Projet</a>
+                    <a href="description.html" target="_blank" class="hover:text-emerald-400 transition">Description</a>
                 </nav>
-                <button onclick="switchDashboardMode('owner')" id="switch-to-owner-btn" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/40 px-3.5 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
+                <button onclick="switchDashboardMode('owner')" id="switch-to-owner-btn" class="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-3.5 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-plus-circle"></i>
                     <span>Mettre une salle en location</span>
                 </button>
                 <button onclick="openUserModal()" id="user-profile-btn" class="flex items-center space-x-2 text-sm bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full border border-slate-700 transition shadow-sm">
-                    <i class="fa-solid fa-user-circle text-amber-400"></i>
+                    <i class="fa-solid fa-user-circle text-emerald-400"></i>
                     <span id="user-display-name">Fiche Renseignement</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION AVEC CARTE DU MONDE EN ARRIÈRE-PLAN -->
     <section class="relative bg-slate-950 text-white py-20 px-6 border-b border-slate-800 overflow-hidden min-h-[540px] flex items-center">
         <div id="world-map" class="hero-map-bg"></div>
         <div class="hero-map-overlay"></div>
@@ -66,7 +50,6 @@
             <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Trouvez le lieu idéal pour vos événements</h1>
             <p class="text-slate-300 mb-10 text-base md:text-lg">Mariages, séminaires, anniversaires et after-works d'exception partout dans le monde.</p>
 
-            <!-- Barre de Recherche multicritères -->
             <div class="bg-slate-900/95 backdrop-blur-md border border-slate-700 p-4 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-4 gap-3 text-left">
                 <div class="px-2">
                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Localisation (Ville / Pays)</label>
@@ -87,14 +70,13 @@
                     <input type="number" id="search-capacity" onkeydown="if(event.key==='Enter') filterVenues()" placeholder="Ex: 100 pers." class="w-full bg-transparent font-medium text-white focus:outline-none text-sm mt-1 placeholder-slate-500">
                 </div>
                 <div class="flex items-center">
-                    <button onclick="filterVenues()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl transition flex items-center justify-center space-x-2 shadow-lg">
+                    <button onclick="filterVenues()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition flex items-center justify-center space-x-2 shadow-lg">
                         <i class="fa-solid fa-search"></i>
                         <span>Rechercher</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Filtres par Équipements + Bouton Vue Mondiale -->
             <div class="flex flex-wrap justify-center items-center gap-2 mt-6">
                 <span class="text-xs self-center font-semibold text-slate-300 mr-2">Équipements :</span>
                 <button onclick="toggleAmenityFilter('wifi', event)" class="amenity-chip bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-200 transition">📶 Wi-Fi</button>
@@ -102,33 +84,29 @@
                 <button onclick="toggleAmenityFilter('terrasse', event)" class="amenity-chip bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-200 transition">🌿 Terrasse</button>
                 <button onclick="toggleAmenityFilter('pmr', event)" class="amenity-chip bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-200 transition">♿ Accès PMR</button>
                 <button onclick="toggleAmenityFilter('son', event)" class="amenity-chip bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-200 transition">🔊 Système Son</button>
-                <button onclick="resetWorldMap()" class="bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-amber-500/40 text-amber-400 transition">
+                <button onclick="resetWorldMap()" class="bg-slate-900/90 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-full border border-emerald-500/40 text-emerald-400 transition">
                     <i class="fa-solid fa-globe mr-1"></i>Vue Mondiale
                 </button>
             </div>
 
             <div class="mt-4 text-xs text-slate-400">
                 Vous possédez une salle ou un espace ?
-                <button onclick="switchDashboardMode('owner')" class="text-amber-400 hover:underline font-semibold ml-1">
+                <button onclick="switchDashboardMode('owner')" class="text-emerald-400 hover:underline font-semibold ml-1">
                     Publier une annonce de location
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- CATALOGUE DES SALLES -->
     <main id="catalogue" class="max-w-7xl mx-auto px-6 py-12 flex-grow w-full">
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-2xl font-bold tracking-tight text-white">Lieux d'exception disponibles</h2>
             <span id="results-count" class="text-xs text-slate-400 font-medium">Chargement des lieux...</span>
         </div>
 
-        <div id="venues-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Injecté dynamiquement par JavaScript -->
-        </div>
+        <div id="venues-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
     </main>
 
-    <!-- MODALE : FICHE DE RENSEIGNEMENT -->
     <div id="user-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
             <button onclick="closeUserModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">
@@ -140,35 +118,34 @@
             <form id="info-form" onsubmit="saveUserInfo(event)" class="space-y-4 text-left">
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Nom complet</label>
-                    <input type="text" id="modal-name" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <input type="text" id="modal-name" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-emerald-400 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Adresse e-mail</label>
-                    <input type="email" id="modal-email" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <input type="email" id="modal-email" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-emerald-400 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Téléphone</label>
-                    <input type="tel" id="modal-phone" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <input type="tel" id="modal-phone" required class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-emerald-400 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Profil d'utilisation</label>
-                    <select id="modal-role" class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <select id="modal-role" class="w-full bg-slate-950 border border-slate-700 px-4 py-2.5 rounded-xl text-sm text-white focus:border-emerald-400 focus:outline-none">
                         <option value="client" class="bg-slate-900">Client (Je cherche une salle)</option>
                         <option value="owner" class="bg-slate-900">Propriétaire (Je propose un lieu)</option>
                     </select>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg mt-2">
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg mt-2">
                     Enregistrer mes informations
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-xs text-slate-500">
         <p>&copy; 2026 LOUE-MOI — Équipe : Traoré Kadiatou, Allebi Anne-Samuelle, Niamba Niamba Irénée Cyrusse.</p>
     </footer>
 
-    <script type="module" src="index.js"></script>
+    <script type="module" src="../JS/index.js"></script>
 </body>
 </html>

@@ -60,4 +60,8 @@ Niamba Niamba Irénée Cyrusse
 
 Traoré Kadiatou
 
+<<<<<<< HEAD
 Allebi Anne-Samuelle
+=======
+Allebi Anne-Samuelle
+>>>>>>> b4e9949 (Ajout de la vidéo de démonstration de la présentation)
